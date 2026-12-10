@@ -69,10 +69,14 @@
       }
     });
 
-    // Speaker bullet points
+    // Speaker bullet points (Desktop banner + Mobile card)
     const spkList = document.getElementById("speakerHighlights");
     if (spkList) {
       spkList.innerHTML = t.speakerPoints.map((pt) => `<li>${pt}</li>`).join("");
+    }
+    const spkListMob = document.getElementById("speakerHighlightsMobile");
+    if (spkListMob) {
+      spkListMob.innerHTML = t.speakerPoints.map((pt) => `<li>${pt}</li>`).join("");
     }
 
     // Seven Days Grid (Grand Editorial Vertical Cards — 4 top + 3 centered bottom)
@@ -169,22 +173,50 @@
       });
     }
 
-    // Gifts Section
+    // Gifts Section (Illustrated Cards inspired by Reference Banner)
+    const giftVisuals = {
+      madhaganam: `
+        <div class="gift-art gift-art-gold">
+          <div class="gift-art-glow"></div>
+          <div class="gift-art-emblem">📖</div>
+          <div class="gift-art-waves"><span></span><span></span><span></span></div>
+        </div>
+      `,
+      "personal-energy": `
+        <div class="gift-art gift-art-chakra">
+          <div class="gift-art-glow"></div>
+          <div class="gift-art-emblem">🧘</div>
+          <div class="gift-art-ring"></div>
+        </div>
+      `,
+      "name-energy": `
+        <div class="gift-art gift-art-scroll">
+          <div class="gift-art-glow"></div>
+          <div class="gift-art-om">ॐ</div>
+        </div>
+      `
+    };
+
     const giftsGrid = document.getElementById("giftsGrid");
     if (giftsGrid) {
       giftsGrid.innerHTML = DATA.gifts
         .map((g) => {
           const title = currentLang === "te" ? g.titleTe : g.titleEn;
+          const art = giftVisuals[g.id] || `<div class="gift-art"><div class="gift-art-emblem">${g.icon}</div></div>`;
           return `
-            <button type="button" class="gift-item" data-gift="${g.id}" data-reveal>
-              <span class="gift-icon">${g.icon}</span>
-              <span>${title}</span>
+            <button type="button" class="gift-card-editorial" data-gift="${g.id}" data-reveal>
+              <div class="gift-card-media">
+                ${art}
+              </div>
+              <div class="gift-card-ribbon">
+                <span class="gift-card-title">${title}</span>
+              </div>
             </button>
           `;
         })
         .join("");
 
-      giftsGrid.querySelectorAll(".gift-item").forEach((btn) => {
+      giftsGrid.querySelectorAll(".gift-card-editorial").forEach((btn) => {
         btn.addEventListener("click", () => openGiftModal(btn.dataset.gift));
       });
       observeReveals();

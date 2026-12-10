@@ -655,14 +655,114 @@ img {
 }
 
 /* ==========================================================================
-   Speaker Section (ప్రవచనకర్త)
+   Speaker Section (Ornate Animated Banner — image copy 8.png)
    ========================================================================== */
 .speaker-section {
   position: relative;
   background: linear-gradient(180deg, rgba(251, 243, 223, 0.72) 0%, rgba(244, 225, 180, 0.8) 100%);
-  padding: 72px 0;
+  padding: 56px 0;
   border-bottom: 2px solid rgba(212, 157, 42, 0.45);
   overflow-x: clip;
+}
+
+.speaker-banner-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2.5px solid rgba(212, 157, 42, 0.75);
+  box-shadow: 0 18px 42px rgba(32, 20, 4, 0.24);
+  background: #f5e2b5;
+}
+
+.speaker-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.speaker-banner-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 244, 196, 0.26) 45%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: bannerShimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bannerShimmer {
+  0%, 35% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(120%); }
+}
+
+.speaker-banner-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.speaker-banner-pill {
+  position: absolute;
+  left: 52.8%;
+  top: 18.2%;
+  transform: translate(-50%, -50%);
+  color: #fce8a6;
+  font-family: 'Noto Serif Telugu', 'Cinzel', serif;
+  font-size: clamp(0.85rem, 1.35vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.speaker-banner-name {
+  position: absolute;
+  left: 36.5%;
+  right: 13%;
+  top: 29%;
+  text-align: center;
+  font-family: 'Noto Serif Telugu', 'Cinzel', serif;
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  color: var(--maroon);
+  text-shadow: 0 1px 6px rgba(255, 250, 230, 0.9);
+  line-height: 1.2;
+}
+
+.speaker-banner-points {
+  position: absolute;
+  left: 40.5%;
+  right: 12.5%;
+  top: 46%;
+  bottom: 16%;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  column-gap: 6.5%;
+  row-gap: 4%;
+}
+
+.speaker-banner-points li {
+  font-size: clamp(0.72rem, 1.05vw, 0.96rem);
+  font-weight: 700;
+  color: #2f200e;
+  line-height: 1.25;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.speaker-mobile-card {
+  display: none;
 }
 
 .speaker-card {
@@ -895,84 +995,237 @@ img {
 }
 
 /* ==========================================================================
-   Three Free Gifts Section (పాల్గొనేవారికి మూడు ఉచిత కానుకలు)
+   Three Free Gifts Section (Inspired by Animated Reference Banner)
    ========================================================================== */
 .gifts-section {
-  background: linear-gradient(180deg, #07260f 0%, #0d3c18 100%);
-  padding: 36px 0 42px;
-  border-bottom: 3px solid var(--gold-mid);
-  color: #fae6a8;
+  position: relative;
+  background: linear-gradient(180deg, #fff4f6 0%, #fde4ea 52%, #f9cdd8 100%);
+  padding: 68px 0 84px;
+  border-bottom: 2.5px solid rgba(212, 157, 42, 0.55);
+  overflow: hidden;
 }
 
-.gifts-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 26px;
+.gifts-container {
+  position: relative;
+  z-index: 4;
+}
+
+.gifts-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  width: 18px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 30%, #ff9eb5, #e05378);
+  border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+  opacity: 0.45;
+  animation: petalDrift 12s linear infinite;
+}
+
+.petal.p1 { left: 8%;  top: -20px; animation-delay: 0s; }
+.petal.p2 { left: 24%; top: -40px; animation-delay: 2.5s; width: 14px; height: 10px; }
+.petal.p3 { left: 48%; top: -25px; animation-delay: 5s; }
+.petal.p4 { left: 68%; top: -35px; animation-delay: 1.5s; width: 16px; height: 11px; }
+.petal.p5 { left: 82%; top: -20px; animation-delay: 4s; }
+.petal.p6 { left: 93%; top: -30px; animation-delay: 6.5s; width: 13px; height: 9px; }
+
+@keyframes petalDrift {
+  0%   { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.55; }
+  85%  { opacity: 0.45; }
+  100% { transform: translateY(520px) translateX(40px) rotate(260deg); opacity: 0; }
+}
+
+.gifts-header-stack {
   text-align: center;
+  max-width: 780px;
+  margin: 0 auto 38px;
 }
 
-.gifts-header::before,
-.gifts-header::after {
-  content: "✦ ───";
-  color: var(--gold-mid);
-  font-size: 0.9rem;
-  letter-spacing: 2px;
-}
-
-.gifts-header::after {
-  content: "─── ✦";
+.gifts-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a81c3a 0%, #6d0e23 100%);
+  color: #fff6df;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 2px solid #f0c45c;
+  box-shadow: 0 6px 18px rgba(109, 14, 35, 0.25);
+  margin-bottom: 14px;
 }
 
 .gifts-title {
   font-family: 'Noto Serif Telugu', 'Cinzel', serif;
-  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
-  font-weight: 700;
-  color: #fae6a8;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  color: #6b0d20;
+  line-height: 1.25;
+}
+
+.gifts-divider {
+  justify-content: center;
+  margin: 12px auto 0;
 }
 
 .gifts-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1060px;
+  margin: 0 auto;
 }
 
-.gift-item {
+.gift-card-editorial {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff5dc 0%, #edd192 100%);
+  border: 2px solid #d49d2a;
+  box-shadow: 0 12px 28px rgba(107, 13, 32, 0.16);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  overflow: hidden;
+  width: 100%;
+}
+
+.gift-card-editorial:hover {
+  transform: translateY(-7px);
+  border-color: #f5cd63;
+  box-shadow: 0 18px 36px rgba(107, 13, 32, 0.26);
+}
+
+.gift-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(156, 106, 18, 0.35);
+}
+
+.gift-art {
+  width: 100%;
+  height: 100%;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(245, 205, 99, 0.35);
-  color: #ffffff;
-  font-size: 1.04rem;
-  font-weight: 600;
-  transition: transform var(--transition), background var(--transition), border-color var(--transition);
-  text-align: left;
 }
 
-.gift-item:hover {
-  transform: translateY(-4px);
-  background: rgba(245, 205, 99, 0.14);
-  border-color: var(--gold-bright);
+.gift-art-gold {
+  background: radial-gradient(circle at 50% 45%, #ffe699 0%, #c68621 65%, #7d4a09 100%);
 }
 
-.gift-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-  color: var(--green-deep);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+.gift-art-chakra {
+  background: radial-gradient(circle at 50% 45%, #f7b2e6 0%, #6c3082 55%, #2b1647 100%);
+}
+
+.gift-art-scroll {
+  background: radial-gradient(circle at 50% 45%, #fdf0cc 0%, #d4a65e 70%, #8f5c1c 100%);
+}
+
+.gift-art-glow {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 70%);
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.gift-art-emblem {
+  position: relative;
+  z-index: 2;
+  font-size: 3.1rem;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+  transition: transform 0.35s ease;
+}
+
+.gift-card-editorial:hover .gift-art-emblem {
+  transform: scale(1.1);
+}
+
+.gift-art-om {
+  position: relative;
+  z-index: 2;
+  font-size: 3.4rem;
+  font-weight: 800;
+  color: #7c1410;
+  text-shadow: 0 2px 10px rgba(255, 240, 190, 0.85);
+}
+
+.gift-art-waves {
+  position: absolute;
+  bottom: 14px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.gift-art-waves span {
+  width: 5px;
+  height: 14px;
+  border-radius: 99px;
+  background: rgba(255, 248, 220, 0.88);
+  animation: waveBar 1.2s ease-in-out infinite;
+}
+
+.gift-art-waves span:nth-child(2) { height: 22px; animation-delay: 0.2s; }
+.gift-art-waves span:nth-child(3) { height: 12px; animation-delay: 0.4s; }
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.6); }
+  50% { transform: scaleY(1.15); }
+}
+
+.gift-art-ring {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 226, 150, 0.75);
+  animation: spinSlow 14s linear infinite;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.gift-card-ribbon {
+  margin-top: 8px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff9ea 0%, #f5dfb0 100%);
+  border: 1px solid rgba(156, 106, 18, 0.35);
+  text-align: center;
+}
+
+.gift-card-title {
+  font-family: 'Noto Serif Telugu', 'Cinzel', serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #6b0d20;
+  line-height: 1.3;
+}
+
+.gifts-bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: linear-gradient(90deg, #c93b63 0%, #e56a8c 50%, #c93b63 100%);
+  border-top: 2px solid #f5cd63;
 }
 
 /* ==========================================================================
@@ -1403,6 +1656,17 @@ img {
 
   .gifts-grid {
     grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 960px) {
+  .speaker-banner-wrap {
+    display: none;
+  }
+
+  .speaker-mobile-card {
+    display: grid;
   }
 }
 

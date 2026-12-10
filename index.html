@@ -224,14 +224,26 @@
     </div>
   </section>
 
-  <!-- Speaker Section -->
+  <!-- Speaker Section (Ornate Animated Banner Template — image copy 8.png) -->
   <section class="speaker-section" id="speaker">
     <div class="container">
-      <div class="speaker-card" data-reveal>
+      <!-- Desktop / Wide Ornate Banner -->
+      <div class="speaker-banner-wrap" data-reveal>
+        <img src="assets/speaker-banner-bg.png" alt="Kriyayogi Bhargosharma" class="speaker-banner-img" />
+        <div class="speaker-banner-shimmer" aria-hidden="true"></div>
+
+        <div class="speaker-banner-overlay">
+          <div class="speaker-banner-pill" data-i18n="speakerBadge">ప్రవచనకర్త</div>
+          <h2 class="speaker-banner-name" data-i18n="speakerName">క్రియాయోగి భర్గోశర్మ</h2>
+          <ul class="speaker-banner-points" id="speakerHighlights"></ul>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Clean Stacked Speaker Card -->
+      <div class="speaker-card speaker-mobile-card" data-reveal>
         <div class="speaker-portrait-wrap float-gentle">
           <div data-media="speaker" data-ratio="aspect-square"></div>
         </div>
-
         <div>
           <div class="speaker-badge">
             <span>❖</span>
@@ -239,7 +251,7 @@
             <span>❖</span>
           </div>
           <h2 class="speaker-name" data-i18n="speakerName">క్రియాయోగి భర్గోశర్మ</h2>
-          <ul class="speaker-highlights" id="speakerHighlights"></ul>
+          <ul class="speaker-highlights" id="speakerHighlightsMobile"></ul>
         </div>
       </div>
     </div>
@@ -266,14 +278,39 @@
     </div>
   </section>
 
-  <!-- Three Free Gifts Section -->
+  <!-- Three Free Gifts Section (Inspired by Animated Reference Banner) -->
   <section class="gifts-section" id="gifts">
-    <div class="container">
-      <div class="gifts-header" data-reveal>
+    <div class="gifts-petals" aria-hidden="true">
+      <span class="petal p1"></span>
+      <span class="petal p2"></span>
+      <span class="petal p3"></span>
+      <span class="petal p4"></span>
+      <span class="petal p5"></span>
+      <span class="petal p6"></span>
+    </div>
+
+    <div class="container gifts-container">
+      <div class="gifts-header-stack" data-reveal>
+        <div class="gifts-top-pill">
+          <span class="gifts-pill-lotus" aria-hidden="true">🪷</span>
+          <span data-i18n="giftsBadge">ఉచిత కానుకలు</span>
+        </div>
         <h2 class="gifts-title" data-i18n="giftsTitle">పాల్గొనేవారికి మూడు ఉచిత కానుకలు</h2>
+        <div class="lotus-divider gifts-divider" aria-hidden="true">
+          <svg class="lotus-svg" viewBox="0 0 64 40">
+            <path d="M32 4C27 14 27 24 32 34C37 24 37 14 32 4Z" />
+            <path d="M32 34C22 28 16 19 18 10C24 14 29 22 32 34Z" opacity="0.88" />
+            <path d="M32 34C42 28 48 19 46 10C40 14 35 22 32 34Z" opacity="0.88" />
+            <path d="M32 34C17 32 9 25 8 18C16 19 25 24 32 34Z" opacity="0.72" />
+            <path d="M32 34C47 32 55 25 56 18C48 19 39 24 32 34Z" opacity="0.72" />
+          </svg>
+        </div>
       </div>
+
       <div class="gifts-grid" id="giftsGrid"></div>
     </div>
+
+    <div class="gifts-bottom-wave" aria-hidden="true"></div>
   </section>
 
   <!-- Bottom CTA Section -->

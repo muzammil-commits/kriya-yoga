@@ -111,7 +111,7 @@ window.SAPTAHAM_DATA = {
       day: 5,
       badge: "DAY 05",
       image: "images/days/day-05.jpg",
-      focal: "focal-center",
+      focal: "focal-top",
       titleTe: "గజేంద్ర మోక్షం",
       titleEn: "Gajendra Moksham",
       secretTe: "The Universal Connection",
@@ -209,11 +209,13 @@ window.SAPTAHAM_DATA = {
         "15 సంవత్సరాల క్రియాయోగ పరిశోధన",
         "20 సాధనా మార్గాలు",
         "ఆయురారోగ్య, క్రియాయోగ బోధన",
-        "చిద్గురుగీత స్థాపకులు"
+        "చిద్గురుగీత స్థాపకులు",
+        "అంతర్గత శక్తి & ధ్యాన మార్గదర్శకత్వం"
       ],
       daysBanner: "ఏడు ఉపాఖ్యానాలు • ఏడు సాధనా రహస్యాలు",
       daysHint: "పూర్తి వివరాలు చూడటానికి ఏదైనా రోజు కార్డుపై క్లిక్ చేయండి",
       dayOpenLabel: "వివరాలు చూడండి →",
+      giftsBadge: "ఉచిత కానుకలు",
       giftsTitle: "పాల్గొనేవారికి మూడు ఉచిత కానుకలు",
       ctaTitle: "మీలోని శక్తి వ్యవస్థను తెలుసుకోండి!",
       ctaSub: "భాగవత సప్తాహంలో పాల్గొని, మీ జీవితంలో ఆధ్యాత్మిక శక్తిని వెలికితీయండి.",
@@ -267,11 +269,13 @@ window.SAPTAHAM_DATA = {
         "15 Years of Kriya Yoga Research",
         "20 Sadhana Paths",
         "Health, Longevity & Kriya Yoga Teaching",
-        "Founder of Chidhguru Gita"
+        "Founder of Chidhguru Gita",
+        "Inner Energy & Meditation Guidance"
       ],
       daysBanner: "Seven Episodes • Seven Sadhana Secrets",
       daysHint: "Click any Day card to view its full episode & sadhana guide",
       dayOpenLabel: "View Details →",
+      giftsBadge: "Complimentary Gifts",
       giftsTitle: "Three Free Gifts for Participants",
       ctaTitle: "Discover the Energy System Within You!",
       ctaSub: "Participate in the Bhagavata Saptaham and awaken the spiritual energy in your life.",
