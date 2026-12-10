@@ -75,30 +75,44 @@
       spkList.innerHTML = t.speakerPoints.map((pt) => `<li>${pt}</li>`).join("");
     }
 
-    // Seven Days Grid (Opens in-page Day Details Modal)
+    // Seven Days Grid (Grand Editorial Vertical Cards — 4 top + 3 centered bottom)
     const daysGrid = document.getElementById("daysGrid");
     if (daysGrid) {
-      daysGrid.innerHTML = DATA.days
-        .map((d) => {
-          const title = currentLang === "te" ? d.titleTe : d.titleEn;
-          const secret = currentLang === "te" ? d.secretTe : d.secretEn;
-          return `
-            <button type="button" class="day-card" data-day="${d.day}" data-reveal style="text-align:left;">
-              <span class="day-pill">${d.badge}</span>
-              <div class="day-card-body">
-                <img class="day-thumb" src="${d.image}" alt="${title}" loading="lazy" />
-                <div class="day-info">
-                  <h3 class="day-title">${title}</h3>
-                  <p class="day-secret">${secret}</p>
-                </div>
+      const renderCard = (d) => {
+        const title = currentLang === "te" ? d.titleTe : d.titleEn;
+        const secret = currentLang === "te" ? d.secretTe : d.secretEn;
+        const focalClass = d.focal || "focal-top";
+        return `
+          <article class="day-card-editorial" data-day="${d.day}" data-reveal>
+            <div class="day-card-top">
+              <div class="day-art-frame">
+                <img class="day-art-img ${focalClass}" src="${d.image}" alt="${title}" loading="lazy" />
+                <div class="day-art-vignette" aria-hidden="true"></div>
               </div>
-              <div class="day-open-hint">
+              <div class="day-pill-row">
+                <span class="day-pill">${d.badge}</span>
+              </div>
+              <div class="day-text-block">
+                <h3 class="day-title">${title}</h3>
+                <p class="day-secret">${secret}</p>
+              </div>
+            </div>
+            <div class="day-card-footer">
+              <button type="button" class="day-view-btn" data-day-trigger="${d.day}">
                 <span>${t.dayOpenLabel}</span>
-              </div>
-            </button>
-          `;
-        })
-        .join("");
+              </button>
+            </div>
+          </article>
+        `;
+      };
+
+      const firstRow = DATA.days.slice(0, 4).map(renderCard).join("");
+      const secondRow = DATA.days.slice(4, 7).map(renderCard).join("");
+
+      daysGrid.innerHTML = `
+        <div class="days-row-top">${firstRow}</div>
+        <div class="days-row-bottom">${secondRow}</div>
+      `;
 
       daysGrid.querySelectorAll("[data-day]").forEach((card) => {
         card.addEventListener("click", () => {

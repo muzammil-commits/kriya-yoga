@@ -46,7 +46,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 1,
       badge: "DAY 01",
-      image: "assets/day1.png",
+      image: "images/days/day-01.jpg",
+      focal: "focal-top",
       titleTe: "నారద పూర్వజన్మ వృత్తాంతం",
       titleEn: "Narada Purvajanma Vrittantam",
       secretTe: "The Science of Energy Movement",
@@ -61,7 +62,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 2,
       badge: "DAY 02",
-      image: "assets/day2.png",
+      image: "images/days/day-02.jpg",
+      focal: "focal-top",
       titleTe: "ధ్రువోపాఖ్యానం",
       titleEn: "Dhruvopakhyanam",
       secretTe: "The Science of Mantra",
@@ -76,7 +78,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 3,
       badge: "DAY 03",
-      image: "assets/day3.png",
+      image: "images/days/day-03.jpg",
+      focal: "focal-top",
       titleTe: "అజామిళోపాఖ్యానం",
       titleEn: "Ajamilopakhyanam",
       secretTe: "The Power of Divine Name",
@@ -91,7 +94,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 4,
       badge: "DAY 04",
-      image: "assets/day4.png",
+      image: "images/days/day-04.jpg",
+      focal: "focal-top",
       titleTe: "ప్రహ్లాద చరిత్ర",
       titleEn: "Prahlada Charitra",
       secretTe: "The Mechanism of Manifestation",
@@ -106,7 +110,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 5,
       badge: "DAY 05",
-      image: "assets/day5.png",
+      image: "images/days/day-05.jpg",
+      focal: "focal-center",
       titleTe: "గజేంద్ర మోక్షం",
       titleEn: "Gajendra Moksham",
       secretTe: "The Universal Connection",
@@ -121,7 +126,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 6,
       badge: "DAY 06",
-      image: "assets/day6.png",
+      image: "images/days/day-06.jpg",
+      focal: "focal-center",
       titleTe: "క్షీరసాగర మథనం",
       titleEn: "Kshirasagara Mathanam",
       secretTe: "The Law of Attraction",
@@ -136,7 +142,8 @@ window.SAPTAHAM_DATA = {
     {
       day: 7,
       badge: "DAY 07",
-      image: "assets/day7.png",
+      image: "images/days/day-07.jpg",
+      focal: "focal-top",
       titleTe: "అంబరీషోపాఖ్యానం",
       titleEn: "Ambarishopakhyanam",
       secretTe: "The Secret of Divine Protection",
