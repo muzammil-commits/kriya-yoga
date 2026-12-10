@@ -75,16 +75,15 @@
       spkList.innerHTML = t.speakerPoints.map((pt) => `<li>${pt}</li>`).join("");
     }
 
-    // Seven Days Grid
+    // Seven Days Grid (Opens in-page Day Details Modal)
     const daysGrid = document.getElementById("daysGrid");
     if (daysGrid) {
       daysGrid.innerHTML = DATA.days
         .map((d) => {
           const title = currentLang === "te" ? d.titleTe : d.titleEn;
           const secret = currentLang === "te" ? d.secretTe : d.secretEn;
-          const href = `day.html?day=${d.day}&lang=${currentLang}`;
           return `
-            <a class="day-card" href="${href}" target="_blank" rel="noopener noreferrer" data-reveal>
+            <button type="button" class="day-card" data-day="${d.day}" data-reveal style="text-align:left;">
               <span class="day-pill">${d.badge}</span>
               <div class="day-card-body">
                 <img class="day-thumb" src="${d.image}" alt="${title}" loading="lazy" />
@@ -96,29 +95,44 @@
               <div class="day-open-hint">
                 <span>${t.dayOpenLabel}</span>
               </div>
-            </a>
+            </button>
           `;
         })
         .join("");
+
+      daysGrid.querySelectorAll("[data-day]").forEach((card) => {
+        card.addEventListener("click", () => {
+          openDayModal(parseInt(card.dataset.day, 10));
+        });
+      });
 
       // Re-observe newly rendered day cards for scroll reveal
       observeReveals();
     }
 
-    // Days Dropdown (Desktop & Mobile)
+    // Days Dropdown (Desktop & Mobile — Scrolls to #days & opens in-page modal)
     const daysDropDesktop = document.getElementById("daysDropdownMenu");
     if (daysDropDesktop) {
       daysDropDesktop.innerHTML = DATA.days
         .map((d) => {
           const title = currentLang === "te" ? d.titleTe : d.titleEn;
           return `
-            <a class="dropdown-item" href="day.html?day=${d.day}&lang=${currentLang}" target="_blank" rel="noopener noreferrer">
+            <button type="button" class="dropdown-item" data-day="${d.day}">
               <span>${title}</span>
               <span class="dropdown-badge">${d.badge}</span>
-            </a>
+            </button>
           `;
         })
         .join("");
+
+      daysDropDesktop.querySelectorAll("[data-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeAllDropdowns();
+          const daysEl = document.getElementById("days");
+          if (daysEl) daysEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          openDayModal(parseInt(btn.dataset.day, 10));
+        });
+      });
     }
 
     const daysDropMobile = document.getElementById("mobileDaysSublist");
@@ -126,9 +140,19 @@
       daysDropMobile.innerHTML = DATA.days
         .map((d) => {
           const title = currentLang === "te" ? d.titleTe : d.titleEn;
-          return `<a href="day.html?day=${d.day}&lang=${currentLang}" target="_blank" rel="noopener noreferrer">${d.badge}: ${title} ↗</a>`;
+          return `<button type="button" data-day="${d.day}">${d.badge}: ${title}</button>`;
         })
         .join("");
+
+      daysDropMobile.querySelectorAll("[data-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const drawer = document.getElementById("mobileDrawer");
+          if (drawer) drawer.classList.remove("open");
+          const daysEl = document.getElementById("days");
+          if (daysEl) daysEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          openDayModal(parseInt(btn.dataset.day, 10));
+        });
+      });
     }
 
     // Gifts Section
@@ -272,6 +296,9 @@
   // Modals / Popups
   // ========================================================================
   function openModal(id) {
+    document.querySelectorAll(".modal-backdrop.active").forEach((m) => {
+      if (m.id !== id) m.classList.remove("active");
+    });
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.classList.add("active");
@@ -293,6 +320,31 @@
     document.getElementById("giftModalTitle").textContent = title;
     document.getElementById("giftModalDesc").textContent = desc;
     openModal("giftModal");
+  }
+
+  function openDayModal(dayNum) {
+    const dayModal = document.getElementById("dayModal");
+    if (!dayModal) return;
+    const t = DATA.i18n[currentLang];
+    const d = DATA.days.find((item) => item.day === dayNum) || DATA.days[0];
+    const title = currentLang === "te" ? d.titleTe : d.titleEn;
+    const secret = currentLang === "te" ? d.secretTe : d.secretEn;
+    const summary = currentLang === "te" ? d.summaryTe : d.summaryEn;
+    const science = currentLang === "te" ? d.scienceTe : d.scienceEn;
+    const practice = currentLang === "te" ? d.practiceTe : d.practiceEn;
+
+    document.getElementById("dayModalImg").src = d.image;
+    document.getElementById("dayModalImg").alt = title;
+    document.getElementById("dayModalBadge").textContent = d.badge;
+    document.getElementById("dayModalTitle").textContent = title;
+    document.getElementById("dayModalSecret").textContent = secret;
+    document.getElementById("dayModalSumHead").textContent = t.daySummaryHeading;
+    document.getElementById("dayModalSumText").textContent = summary;
+    document.getElementById("dayModalSciHead").textContent = t.dayScienceHeading;
+    document.getElementById("dayModalSciText").textContent = science;
+    document.getElementById("dayModalPracHead").textContent = t.dayPracticeHeading;
+    document.getElementById("dayModalPracText").textContent = practice;
+    openModal("dayModal");
   }
 
   function initModals() {

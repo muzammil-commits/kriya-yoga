@@ -205,8 +205,8 @@ window.SAPTAHAM_DATA = {
         "చిద్గురుగీత స్థాపకులు"
       ],
       daysBanner: "ఏడు ఉపాఖ్యానాలు • ఏడు సాధనా రహస్యాలు",
-      daysHint: "పూర్తి వివరాలు కొత్త పేజీలో చూడటానికి ఏదైనా రోజు కార్డుపై క్లిక్ చేయండి ↗",
-      dayOpenLabel: "కొత్త పేజీలో చూడండి ↗",
+      daysHint: "పూర్తి వివరాలు చూడటానికి ఏదైనా రోజు కార్డుపై క్లిక్ చేయండి",
+      dayOpenLabel: "వివరాలు చూడండి →",
       giftsTitle: "పాల్గొనేవారికి మూడు ఉచిత కానుకలు",
       ctaTitle: "మీలోని శక్తి వ్యవస్థను తెలుసుకోండి!",
       ctaSub: "భాగవత సప్తాహంలో పాల్గొని, మీ జీవితంలో ఆధ్యాత్మిక శక్తిని వెలికితీయండి.",
@@ -263,8 +263,8 @@ window.SAPTAHAM_DATA = {
         "Founder of Chidhguru Gita"
       ],
       daysBanner: "Seven Episodes • Seven Sadhana Secrets",
-      daysHint: "Click any Day card to open its full episode & sadhana guide in a new page ↗",
-      dayOpenLabel: "Open in New Page ↗",
+      daysHint: "Click any Day card to view its full episode & sadhana guide",
+      dayOpenLabel: "View Details →",
       giftsTitle: "Three Free Gifts for Participants",
       ctaTitle: "Discover the Energy System Within You!",
       ctaSub: "Participate in the Bhagavata Saptaham and awaken the spiritual energy in your life.",

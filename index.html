@@ -408,10 +408,44 @@
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="Close">×</button>
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-        <img src="assets/speaker-portrait.png" alt="Kriyayogi Bhargosharma" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold-mid);" />
+        <img src="assets/speaker-portrait.png" alt="Kriyayogi Bhargosharma" style="width:74px; height:74px; border-radius:50%; object-fit:cover; object-position:top center; border:2px solid var(--gold-mid);" />
         <h3 class="modal-title" style="margin:0;" data-i18n="modalSpeakerTitle">క్రియాయోగి భర్గోశర్మ — పరిచయం</h3>
       </div>
       <p class="modal-sub" data-i18n="modalSpeakerDesc"></p>
+      <button type="button" class="btn-primary-green" data-open-modal="registerModal" style="width:100%; justify-content:center;" data-i18n="btnRegister">
+        ఉచితంగా నమోదు చేసుకోండి →
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. Day Episode Details Modal (In-Page) -->
+  <div class="modal-backdrop" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+    <div class="modal-box" style="max-width: 640px;">
+      <button type="button" class="modal-close" aria-label="Close">×</button>
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:18px;">
+        <img id="dayModalImg" src="assets/day1.png" alt="Day Illustration" style="width:104px; height:124px; object-fit:cover; object-position:top center; border-radius:12px; border:2px solid var(--gold-mid); flex-shrink:0;" />
+        <div style="flex:1; min-width:200px;">
+          <span class="speaker-badge" id="dayModalBadge" style="margin-bottom:6px;">DAY 01</span>
+          <h3 class="modal-title" id="dayModalTitle" style="margin-bottom:4px; padding-right:0;"></h3>
+          <p class="modal-sub" id="dayModalSecret" style="margin-bottom:0; font-weight:700; color:var(--green-emerald);"></p>
+        </div>
+      </div>
+
+      <div style="display:grid; gap:12px; margin-bottom:20px;">
+        <div style="background:rgba(255,255,255,0.78); border:1px solid rgba(212,157,42,0.45); border-radius:12px; padding:12px 14px;">
+          <h4 id="dayModalSumHead" style="color:var(--maroon); font-size:0.95rem; margin-bottom:4px;"></h4>
+          <p id="dayModalSumText" style="font-size:0.92rem; color:var(--ink);"></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.78); border:1px solid rgba(212,157,42,0.45); border-radius:12px; padding:12px 14px;">
+          <h4 id="dayModalSciHead" style="color:var(--maroon); font-size:0.95rem; margin-bottom:4px;"></h4>
+          <p id="dayModalSciText" style="font-size:0.92rem; color:var(--ink);"></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.78); border:1px solid rgba(212,157,42,0.45); border-radius:12px; padding:12px 14px;">
+          <h4 id="dayModalPracHead" style="color:var(--maroon); font-size:0.95rem; margin-bottom:4px;"></h4>
+          <p id="dayModalPracText" style="font-size:0.92rem; color:var(--ink);"></p>
+        </div>
+      </div>
+
       <button type="button" class="btn-primary-green" data-open-modal="registerModal" style="width:100%; justify-content:center;" data-i18n="btnRegister">
         ఉచితంగా నమోదు చేసుకోండి →
       </button>
