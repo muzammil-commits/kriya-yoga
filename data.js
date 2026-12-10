@@ -3,6 +3,44 @@
    Kriya Yoga Chidhguru Gita — Bhagavata Saptaham
    ========================================================================== */
 
+window.SECTION_MEDIA = {
+  hero: {
+    src: "assets/hero-art.png",
+    altTe: "శ్రీకృష్ణ అర్జున గీతోపదేశం మరియు శ్రీమద్భాగవతం",
+    altEn: "Lord Krishna imparting sacred wisdom to Arjuna with Srimad Bhagavatam",
+    focal: "top",
+    ratio: "aspect-16-9"
+  },
+  whySaptaham: {
+    src: "assets/sadhana-meditation.jpg",
+    altTe: "ఆధ్యాత్మిక సాధన మరియు ధ్యాన మార్గం",
+    altEn: "Sages in serene spiritual meditation and inner transformation",
+    focal: "top",
+    ratio: "aspect-4-3"
+  },
+  speaker: {
+    src: "assets/speaker-portrait.png",
+    altTe: "క్రియాయోగి భర్గోశర్మ",
+    altEn: "Kriyayogi Bhargosharma portrait",
+    focal: "top",
+    ratio: "aspect-square"
+  },
+  episodes: {
+    src: "assets/cta-left.png",
+    altTe: "పవిత్ర శ్రీమద్భాగవత గ్రంథం మరియు పద్మం",
+    altEn: "Sacred Bhagavata scripture illuminated with lotus",
+    focal: "center",
+    ratio: "aspect-16-10"
+  },
+  community: {
+    src: "assets/cta-right.png",
+    altTe: "సూర్యోదయ ధ్యాన సాధన",
+    altEn: "Meditative silhouette at sunrise",
+    focal: "top",
+    ratio: "aspect-4-3"
+  }
+};
+
 window.SAPTAHAM_DATA = {
   days: [
     {
@@ -154,7 +192,9 @@ window.SAPTAHAM_DATA = {
       btnRegister: "ఉచితంగా నమోదు చేసుకోండి →",
       btnWhatsapp: "WhatsApp Community",
       whyBanner: "ఎందుకు ఈ భాగవత సప్తాహం?",
+      whyCardTitle: "ఆధ్యాత్మిక మరియు శాస్త్రీయ సమన్వయం",
       whyText: "ఏడు భాగవత ఉపాఖ్యానాలు మనకు ఆధ్యాత్మిక సాధన, శాస్త్రీయ దృక్పథం, ఆధ్యాత్మిక జ్ఞానం మరియు ఆచరణాత్మక మార్గాలను తెలియజేస్తాయి.",
+      whyNote: "పురాణ కథలలోని అంతరార్థాన్ని ఆధునిక మనోవిజ్ఞానం, ప్రాణశక్తి మరియు క్రియాయోగ సాధనతో అనుసంధానించి రోజువారీ జీవితంలో ప్రశాంతతను పొందే అరుదైన అవకాశం.",
       speakerBadge: "ప్రవచనకర్త",
       speakerName: "క్రియాయోగి భర్గోశర్మ",
       speakerPoints: [
@@ -210,7 +250,9 @@ window.SAPTAHAM_DATA = {
       btnRegister: "Register for Free →",
       btnWhatsapp: "WhatsApp Community",
       whyBanner: "Why This Bhagavata Saptaham?",
+      whyCardTitle: "Practical & Transformational Depth",
       whyText: "Seven sacred Bhagavata episodes reveal to us spiritual practice, scientific perspective, spiritual wisdom, and practical paths for inner transformation.",
+      whyNote: "Structured daily insights connect timeless Puranic wisdom with pranic science and Kriya Yoga—bringing clarity and calm to everyday living.",
       speakerBadge: "Speaker",
       speakerName: "Kriyayogi Bhargosharma",
       speakerPoints: [

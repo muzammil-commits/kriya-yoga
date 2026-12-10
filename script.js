@@ -15,9 +15,37 @@
     currentLang = lang;
     localStorage.setItem("ky_lang", lang);
     document.documentElement.lang = lang === "en" ? "en" : "te";
+    renderSafeImages();
     renderTranslations();
     renderDayDetailIfPresent();
     updateLangDropdownUI();
+  }
+
+  /**
+   * SafeImage Helper: Renders each section's visual from SECTION_MEDIA
+   * with explicit aspect-ratio and focal crop protection (top/center/bottom).
+   */
+  function renderSafeImages() {
+    const MEDIA = window.SECTION_MEDIA;
+    if (!MEDIA) return;
+
+    document.querySelectorAll("[data-media]").forEach((slot) => {
+      const key = slot.getAttribute("data-media");
+      const cfg = MEDIA[key];
+      if (!cfg) return;
+
+      const alt = currentLang === "en" ? cfg.altEn : cfg.altTe;
+      const focalClass =
+        cfg.focal === "bottom"
+          ? "focal-bottom"
+          : cfg.focal === "center"
+          ? "focal-center"
+          : "focal-top";
+      const ratioClass = slot.getAttribute("data-ratio") || cfg.ratio || "aspect-4-3";
+
+      slot.className = `safe-image-frame ${ratioClass}`;
+      slot.innerHTML = `<img src="${cfg.src}" alt="${alt}" loading="lazy" class="safe-image ${focalClass}" />`;
+    });
   }
 
   function updateLangDropdownUI() {
