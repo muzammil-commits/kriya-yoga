@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Main Application Script — Kriya Yoga Chidhguru Gita
+   ========================================================================== */
+
+(function () {
+  const DATA = window.SAPTAHAM_DATA;
+  if (!DATA) return;
+
+  // Determine initial language from URL ?lang= or localStorage (default: 'te')
+  const urlParams = new URLSearchParams(window.location.search);
+  let currentLang = urlParams.get("lang") || localStorage.getItem("ky_lang") || "te";
+  if (currentLang !== "te" && currentLang !== "en") currentLang = "te";
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem("ky_lang", lang);
+    document.documentElement.lang = lang === "en" ? "en" : "te";
+    renderTranslations();
+    renderDayDetailIfPresent();
+    updateLangDropdownUI();
+  }
+
+  function updateLangDropdownUI() {
+    const labelEl = document.getElementById("currentLangLabel");
+    if (labelEl) {
+      labelEl.textContent = DATA.i18n[currentLang].langLabel;
+    }
+    document.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    });
+  }
+
+  function renderTranslations() {
+    const t = DATA.i18n[currentLang];
+
+    // Static [data-i18n] elements
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key] !== undefined && typeof t[key] === "string") {
+        el.textContent = t[key];
+      }
+    });
+
+    // Speaker bullet points
+    const spkList = document.getElementById("speakerHighlights");
+    if (spkList) {
+      spkList.innerHTML = t.speakerPoints.map((pt) => `<li>${pt}</li>`).join("");
+    }
+
+    // Seven Days Grid
+    const daysGrid = document.getElementById("daysGrid");
+    if (daysGrid) {
+      daysGrid.innerHTML = DATA.days
+        .map((d) => {
+          const title = currentLang === "te" ? d.titleTe : d.titleEn;
+          const secret = currentLang === "te" ? d.secretTe : d.secretEn;
+          const href = `day.html?day=${d.day}&lang=${currentLang}`;
+          return `
+            <a class="day-card" href="${href}" target="_blank" rel="noopener noreferrer" data-reveal>
+              <span class="day-pill">${d.badge}</span>
+              <div class="day-card-body">
+                <img class="day-thumb" src="${d.image}" alt="${title}" loading="lazy" />
+                <div class="day-info">
+                  <h3 class="day-title">${title}</h3>
+                  <p class="day-secret">${secret}</p>
+                </div>
+              </div>
+              <div class="day-open-hint">
+                <span>${t.dayOpenLabel}</span>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+
+      // Re-observe newly rendered day cards for scroll reveal
+      observeReveals();
+    }
+
+    // Days Dropdown (Desktop & Mobile)
+    const daysDropDesktop = document.getElementById("daysDropdownMenu");
+    if (daysDropDesktop) {
+      daysDropDesktop.innerHTML = DATA.days
+        .map((d) => {
+          const title = currentLang === "te" ? d.titleTe : d.titleEn;
+          return `
+            <a class="dropdown-item" href="day.html?day=${d.day}&lang=${currentLang}" target="_blank" rel="noopener noreferrer">
+              <span>${title}</span>
+              <span class="dropdown-badge">${d.badge}</span>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    const daysDropMobile = document.getElementById("mobileDaysSublist");
+    if (daysDropMobile) {
+      daysDropMobile.innerHTML = DATA.days
+        .map((d) => {
+          const title = currentLang === "te" ? d.titleTe : d.titleEn;
+          return `<a href="day.html?day=${d.day}&lang=${currentLang}" target="_blank" rel="noopener noreferrer">${d.badge}: ${title} ↗</a>`;
+        })
+        .join("");
+    }
+
+    // Gifts Section
+    const giftsGrid = document.getElementById("giftsGrid");
+    if (giftsGrid) {
+      giftsGrid.innerHTML = DATA.gifts
+        .map((g) => {
+          const title = currentLang === "te" ? g.titleTe : g.titleEn;
+          return `
+            <button type="button" class="gift-item" data-gift="${g.id}" data-reveal>
+              <span class="gift-icon">${g.icon}</span>
+              <span>${title}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      giftsGrid.querySelectorAll(".gift-item").forEach((btn) => {
+        btn.addEventListener("click", () => openGiftModal(btn.dataset.gift));
+      });
+      observeReveals();
+    }
+
+    // Gifts Dropdown Menu
+    const giftsDrop = document.getElementById("giftsDropdownMenu");
+    if (giftsDrop) {
+      giftsDrop.innerHTML = DATA.gifts
+        .map((g) => {
+          const title = currentLang === "te" ? g.titleTe : g.titleEn;
+          return `<button type="button" class="dropdown-item" data-gift="${g.id}"><span>${g.icon} ${title}</span></button>`;
+        })
+        .join("");
+      giftsDrop.querySelectorAll("[data-gift]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeAllDropdowns();
+          openGiftModal(btn.dataset.gift);
+        });
+      });
+    }
+  }
+
+  // ========================================================================
+  // Day Detail Page Renderer (for day.html)
+  // ========================================================================
+  function renderDayDetailIfPresent() {
+    const container = document.getElementById("dayDetailRoot");
+    if (!container) return;
+
+    const t = DATA.i18n[currentLang];
+    const dayNum = parseInt(urlParams.get("day") || "1", 10);
+    const dayObj = DATA.days.find((d) => d.day === dayNum) || DATA.days[0];
+
+    const title = currentLang === "te" ? dayObj.titleTe : dayObj.titleEn;
+    const secret = currentLang === "te" ? dayObj.secretTe : dayObj.secretEn;
+    const summary = currentLang === "te" ? dayObj.summaryTe : dayObj.summaryEn;
+    const science = currentLang === "te" ? dayObj.scienceTe : dayObj.scienceEn;
+    const practice = currentLang === "te" ? dayObj.practiceTe : dayObj.practiceEn;
+
+    document.title = `${dayObj.badge} — ${title} | Kriya Yoga Chidhguru Gita`;
+
+    document.getElementById("dayBadgeEl").textContent = dayObj.badge;
+    document.getElementById("dayTitleEl").textContent = title;
+    document.getElementById("daySecretEl").textContent = secret;
+    document.getElementById("dayArtEl").src = dayObj.image;
+    document.getElementById("dayArtEl").alt = title;
+
+    document.getElementById("daySummaryHeading").textContent = t.daySummaryHeading;
+    document.getElementById("daySummaryText").textContent = summary;
+    document.getElementById("dayScienceHeading").textContent = t.dayScienceHeading;
+    document.getElementById("dayScienceText").textContent = science;
+    document.getElementById("dayPracticeHeading").textContent = t.dayPracticeHeading;
+    document.getElementById("dayPracticeText").textContent = practice;
+  }
+
+  // ========================================================================
+  // Dropdowns (Desktop & Language Selector)
+  // ========================================================================
+  function closeAllDropdowns() {
+    document.querySelectorAll(".nav-item.open, .lang-dropdown.open").forEach((el) => {
+      el.classList.remove("open");
+    });
+  }
+
+  function initDropdowns() {
+    document.querySelectorAll(".nav-item > .nav-link[data-dropdown]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const parent = btn.closest(".nav-item");
+        const wasOpen = parent.classList.contains("open");
+        closeAllDropdowns();
+        if (!wasOpen) parent.classList.add("open");
+      });
+    });
+
+    const langBtn = document.getElementById("langToggleBtn");
+    const langDrop = document.getElementById("langDropdown");
+    if (langBtn && langDrop) {
+      langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = langDrop.classList.contains("open");
+        closeAllDropdowns();
+        if (!wasOpen) langDrop.classList.add("open");
+      });
+    }
+
+    document.querySelectorAll(".lang-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        setLanguage(opt.dataset.lang);
+        closeAllDropdowns();
+      });
+    });
+
+    document.addEventListener("click", closeAllDropdowns);
+  }
+
+  // ========================================================================
+  // Mobile Drawer
+  // ========================================================================
+  function initMobileMenu() {
+    const toggle = document.getElementById("mobileToggle");
+    const drawer = document.getElementById("mobileDrawer");
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener("click", () => {
+      drawer.classList.toggle("open");
+    });
+
+    drawer.querySelectorAll(".mobile-nav-btn[data-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.sub);
+        if (target) target.classList.toggle("open");
+      });
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => drawer.classList.remove("open"));
+    });
+  }
+
+  // ========================================================================
+  // Modals / Popups
+  // ========================================================================
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  function openGiftModal(giftId) {
+    const gift = DATA.gifts.find((g) => g.id === giftId);
+    if (!gift) return;
+    const title = currentLang === "te" ? gift.titleTe : gift.titleEn;
+    const desc = currentLang === "te" ? gift.descTe : gift.descEn;
+    document.getElementById("giftModalIcon").textContent = gift.icon;
+    document.getElementById("giftModalTitle").textContent = title;
+    document.getElementById("giftModalDesc").textContent = desc;
+    openModal("giftModal");
+  }
+
+  function initModals() {
+    document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeAllDropdowns();
+        const drawer = document.getElementById("mobileDrawer");
+        if (drawer) drawer.classList.remove("open");
+        openModal(trigger.dataset.openModal);
+      });
+    });
+
+    document.querySelectorAll("[data-open-gift]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        closeAllDropdowns();
+        openGiftModal(trigger.dataset.openGift);
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal(backdrop);
+      });
+      const closeBtn = backdrop.querySelector(".modal-close");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => closeModal(backdrop));
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.active").forEach(closeModal);
+      }
+    });
+
+    const regForm = document.getElementById("registerForm");
+    if (regForm) {
+      regForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formBody = document.getElementById("registerFormBody");
+        const successBody = document.getElementById("registerSuccessBody");
+        if (formBody && successBody) {
+          formBody.style.display = "none";
+          successBody.style.display = "block";
+        }
+      });
+    }
+  }
+
+  // ========================================================================
+  // Scroll Reveal Animations
+  // ========================================================================
+  let revealObserver = null;
+  function observeReveals() {
+    const els = document.querySelectorAll("[data-reveal]:not(.revealed)");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("revealed"));
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+    }
+    els.forEach((el) => revealObserver.observe(el));
+  }
+
+  // ========================================================================
+  // Boot
+  // ========================================================================
+  document.addEventListener("DOMContentLoaded", () => {
+    initDropdowns();
+    initMobileMenu();
+    initModals();
+    setLanguage(currentLang);
+    observeReveals();
+  });
+})();

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day Details — Kriya Yoga Chidhguru Gita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <p class="top-mantra" data-i18n="topMantra">॥ ఓం శాంతి ॥ • భక్తి • శక్తి • జ్ఞానం • సాధన • ఆత్మోన్నతి</p>
+      <div class="social-links">
+        <a class="social-icon yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+        <a class="social-icon fb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a class="social-icon ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+        <a class="social-icon x"  href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Kriya Yoga Chidhguru Gita Logo" class="brand-logo" />
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link active-pill" data-i18n="backHome">← హోమ్ పేజీకి తిరిగి వెళ్ళండి</a>
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-btn" id="langToggleBtn">
+            <span>🌐</span>
+            <span id="currentLangLabel">తెలుగు</span>
+            <span>▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button type="button" class="dropdown-item lang-option" data-lang="te"><span>తెలుగు (Telugu)</span></button>
+            <button type="button" class="dropdown-item lang-option" data-lang="en"><span>English</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Day Detail Hero & Content -->
+  <main id="dayDetailRoot">
+    <section class="day-page-hero">
+      <div class="container day-page-grid">
+        <div>
+          <img id="dayArtEl" class="day-page-art float-gentle" src="assets/day1.png" alt="Day Illustration" />
+        </div>
+        <div>
+          <span class="speaker-badge" id="dayBadgeEl">DAY 01</span>
+          <h1 class="hero-title" id="dayTitleEl" style="color:#fce8a6; text-shadow:none; margin-top:8px;"></h1>
+          <p class="hero-subtitle" id="daySecretEl" style="color:#ffffff; text-shadow:none;"></p>
+          <div class="cta-group" style="justify-content:flex-start; margin-top:20px;">
+            <button type="button" class="btn-primary-green" data-open-modal="registerModal" data-i18n="btnRegister">
+              ఉచితంగా నమోదు చేసుకోండి →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="day-detail-body">
+      <div class="container">
+        <div class="detail-cards">
+          <div class="detail-box" data-reveal>
+            <h3 id="daySummaryHeading"></h3>
+            <p id="daySummaryText"></p>
+          </div>
+          <div class="detail-box" data-reveal>
+            <h3 id="dayScienceHeading"></h3>
+            <p id="dayScienceText"></p>
+          </div>
+          <div class="detail-box" data-reveal>
+            <h3 id="dayPracticeHeading"></h3>
+            <p id="dayPracticeText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Close">×</button>
+      <div id="registerFormBody">
+        <h3 class="modal-title" data-i18n="modalRegTitle">ఉచిత నమోదు (Free Registration)</h3>
+        <p class="modal-sub" data-i18n="modalRegSub"></p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="regName" data-i18n="labelName">పూర్తి పేరు</label>
+            <input class="form-control" id="regName" type="text" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone" data-i18n="labelPhone">WhatsApp నంబర్</label>
+            <input class="form-control" id="regPhone" type="tel" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regCity" data-i18n="labelCity">నగరం / ప్రాంతం</label>
+            <input class="form-control" id="regCity" type="text" required />
+          </div>
+          <button type="submit" class="btn-primary-green" style="width:100%; justify-content:center;" data-i18n="submitReg">
+            నమోదు పూర్తి చేయండి →
+          </button>
+        </form>
+      </div>
+      <div id="registerSuccessBody" class="form-success" style="display:none;">
+        <div class="form-success-icon">✓</div>
+        <h3 class="modal-title" style="padding:0;" data-i18n="regSuccessTitle"></h3>
+        <p class="modal-sub" data-i18n="regSuccessDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom-ornament" data-i18n="footerCopy">
+      © 2026 క్రియాయోగ చిద్గురుగీత • సర్వ హక్కులు ప్రత్యేకించబడినవి
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
